@@ -15,7 +15,16 @@
   }
   p { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.3; }
   .gap { height: 28px; }
-  .smile { font-size: 96px; font-weight: 400; line-height: 1.2; }
+  .smile-wrap {
+    margin: 4px auto 0;
+    display: inline-block;
+  }
+  .smile-svg {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin: 0 auto;
+  }
 </style>
 </head>
 <body>
@@ -25,6 +34,58 @@
 <div class="gap"></div>
 <p>Thank You!</p>
 <div class="gap"></div>
-<p class="smile">&#128522;</p>
+<div class="smile-wrap" role="img" aria-label="Smiling face wearing a Santa hat">
+  <svg class="smile-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="faceGrad" cx="42%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#FFE875"/>
+        <stop offset="70%" stop-color="#FFD036"/>
+        <stop offset="100%" stop-color="#F7B519"/>
+      </radialGradient>
+      <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FF7A7A" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#FF7A7A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="hatRed" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#E5252A"/>
+        <stop offset="65%" stop-color="#C9151B"/>
+        <stop offset="100%" stop-color="#9E0F14"/>
+      </linearGradient>
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.16"/>
+      </filter>
+    </defs>
+
+    <!-- Face -->
+    <circle cx="86" cy="112" r="54" fill="url(#faceGrad)" stroke="#E3A012" stroke-width="2.2"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="55" cy="122" rx="13" ry="9" fill="url(#cheekGrad)"/>
+    <ellipse cx="117" cy="122" rx="13" ry="9" fill="url(#cheekGrad)"/>
+
+    <!-- Happy smiling eyes (blushing smiley style) -->
+    <path d="M58 108 C61 98, 73 98, 76 108" fill="none" stroke="#5A3308" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M96 108 C99 98, 111 98, 114 108" fill="none" stroke="#5A3308" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Warm smile -->
+    <path d="M65 126 C73 140, 99 140, 107 126" fill="none" stroke="#5A3308" stroke-width="4.8" stroke-linecap="round"/>
+
+    <!-- Santa hat (tilted jauntily to the right) -->
+    <g filter="url(#softShadow)">
+      <!-- Red hat body -->
+      <path d="M34 80 C42 34, 86 16, 124 27 C144 33, 156 48, 152 68 C144 60, 136 53, 125 56 C122 62, 128 72, 134 79 Z"
+            fill="url(#hatRed)" stroke="#8F0E13" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Subtle highlight on hat -->
+      <path d="M50 64 C60 38, 86 27, 112 32" fill="none" stroke="#FF6B6E" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+
+      <!-- Fluffy white pom-pom -->
+      <circle cx="152" cy="70" r="13.5" fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1.8"/>
+
+      <!-- Fluffy white brim hugging top of head -->
+      <path d="M29 86 C26 77, 34 70, 44 71 C58 63, 78 60, 96 63 C114 66, 130 71, 138 77 C145 82, 144 92, 135 94 C116 86, 94 82, 72 84 C55 85, 42 90, 34 91 C31 91, 29.8 89, 29 86 Z"
+            fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+  </svg>
+</div>
 </body>
 </html>
